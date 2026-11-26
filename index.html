@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Interés Simple</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .contenedor {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, button {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background-color: #0078D7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005ea6;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Calculadora de Interés Simple</h2>
+
+        <input type="number" id="capital" placeholder="Capital inicial">
+
+        <input type="number" id="tasa" placeholder="Tasa de interés (%)">
+
+        <input type="number" id="tiempo" placeholder="Tiempo">
+
+        <button onclick="calcularInteres()">Calcular</button>
+
+        <p id="resultado"></p>
+    </div>
+
+    <script>
+        function calcularInteres() {
+            let capital = parseFloat(document.getElementById("capital").value);
+            let tasa = parseFloat(document.getElementById("tasa").value) / 100;
+            let tiempo = parseFloat(document.getElementById("tiempo").value);
+
+            let interes = capital * tasa * tiempo;
+            let montoFinal = capital + interes;
+
+            document.getElementById("resultado").innerHTML =
+                "Interés generado: $" + interes.toFixed(2) +
+                "<br>Monto final: $" + montoFinal.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
